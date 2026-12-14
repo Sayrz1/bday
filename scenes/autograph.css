@@ -1,0 +1,25 @@
+/* the knockoff Bellingham: same chunky cartoon as the Al-Ahli squad, with the sticker outline the cast wears */
+#belly{position:absolute;bottom:max(0px,env(safe-area-inset-bottom));left:0;right:0;margin-inline:auto;width:min(44vw,340px);z-index:14;visibility:hidden}
+#belly .act{transform-origin:50% 100%;position:relative}
+#belly .bob{animation:idle 1.2s steps(2) infinite;transform-origin:50% 100%}
+#belly svg{display:block;width:100%;height:auto;overflow:visible;filter:var(--outline)}
+#belly .say{bottom:88%}
+#belly .tear{animation:tear 1s steps(3) infinite}
+@keyframes tear{from{transform:translateY(0);opacity:1}to{transform:translateY(8px);opacity:0}}
+#belly.run .bob{animation:run .24s steps(2) infinite}
+@keyframes run{50%{transform:translateY(-10px) rotate(4deg)}}
+/* the celebration gets a spotlight */
+#stage.spot #dim{opacity:1;transition:opacity .4s}
+#words .ar-name{font-family:var(--hud);font-weight:800;font-size:clamp(3rem,13vw,7.5rem);color:var(--gold);
+  text-shadow:0 5px 0 var(--gold-deep),0 10px 0 var(--ink),5px 10px 0 var(--ink)}
+#words .ar-sub{font-family:var(--ar);font-weight:800}
+@media (max-width:520px){#belly{width:46vw}}
+#belly .stream{animation:stream .5s steps(2) infinite}
+@keyframes stream{50%{opacity:.45;transform:translateY(3px)}}
+/* the choice: two big arcade buttons above his head */
+#choice{position:absolute;left:0;right:0;top:46%;z-index:20;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:0 16px;visibility:hidden}
+#choice .btn{font-size:clamp(.7rem,2.8vw,.95rem)}
+/* ignored: his own little rain cloud */
+#belly::before{content:"🌧️";position:absolute;left:50%;top:-6%;translate:-50% 0;font-size:clamp(2.6rem,9vw,4.5rem);opacity:0;transition:opacity .4s;pointer-events:none}
+#stage.rain #belly::before{opacity:1;top:42%;left:30%;animation:cloud 1s ease-in-out infinite alternate}
+@keyframes cloud{to{translate:-50% 6px}}

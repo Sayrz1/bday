@@ -1,0 +1,36 @@
+#wish{position:absolute;left:0;right:0;margin-inline:auto;top:calc(var(--top) + clamp(56px,9svh,110px));width:min(340px,74vw,42svh);z-index:13;visibility:hidden;text-align:center}
+#wish .balloons{display:flex;justify-content:space-around;height:clamp(90px,15svh,130px);margin-bottom:-6px}
+#wish .balloon{height:100%;width:auto;overflow:visible;animation:float 2.6s steps(6) infinite}
+#wish .balloon:nth-child(2){animation-duration:3.1s;animation-delay:-.8s}
+#wish .balloon:nth-child(3){animation-duration:2.8s;animation-delay:-1.6s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+#cake{width:100%;display:block;overflow:visible}
+#cake .num{font-family:var(--pix);font-weight:700;font-size:60px;fill:#7FE3FF;stroke:#0B0618;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+#cake .num.n3{fill:#FF77A8}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .2s steps(2) infinite alternate;transition:transform .25s steps(3),opacity .25s}
+.flame.out{transform:scale(0);opacity:0;animation:none}
+@keyframes flicker{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.12) rotate(3deg)}}
+#knife{visibility:hidden}
+#dart{position:fixed;left:0;top:0;width:clamp(120px,11vw,160px);height:auto;aspect-ratio:96/28;z-index:32;visibility:hidden;pointer-events:none;transform-origin:85% 50%}
+#wishCap{font-size:clamp(1.25rem,4.4vw,1.8rem);font-weight:600;color:var(--text);line-height:1.15;margin-top:8px;min-height:1.2em;text-shadow:0 3px 0 var(--ink)}
+#mic{margin-top:12px;font-size:.55rem}
+#mic[hidden]{display:none}
+#herCake{position:absolute;left:48%;top:56%;width:44%;opacity:0;z-index:4}
+.ban-sign{position:absolute;left:50%;top:calc(var(--top) + 6px);z-index:16;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 20px;
+  background:var(--gold);color:var(--ink);text-align:center;pointer-events:none;max-width:calc(100% - 40px);
+  box-shadow:-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink),0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),0 12px 0 0 rgba(4,1,12,.55)}
+.ban-sign b{font-family:var(--hud);font-weight:400;font-size:clamp(.62rem,2.8vw,.9rem);line-height:1.5;text-transform:uppercase}
+.ban-sign span{font-size:clamp(1.05rem,3.6vw,1.3rem);font-weight:600;color:#8E2C2B}
+/* the referee's booking */
+.ycard{position:absolute;left:62%;top:22%;z-index:6;width:clamp(56px,9vw,78px);aspect-ratio:3/4;display:grid;align-content:center;gap:4px;padding:6px;text-align:center;
+  background:#FFE14D;color:var(--ink);box-shadow:-3px 0 0 0 var(--ink),3px 0 0 0 var(--ink),0 -3px 0 0 var(--ink),0 3px 0 0 var(--ink)}
+.ycard b{font-family:var(--hud);font-weight:400;font-size:.4rem;line-height:1.5}
+.ycard span{font-size:.8rem;font-weight:600;line-height:1}
+/* karaoke in her bubble while the music box plays */
+.say .sing-tag{display:block;font-family:var(--hud);font-weight:400;font-size:clamp(.42rem,1.6vw,.55rem);line-height:1.5;color:#8E2C6B;margin-bottom:6px;letter-spacing:.02em}
+.say .lyr{white-space:pre;display:block;font-size:clamp(1.3rem,4.8vw,2rem)}
+.say .lyr span{opacity:.3;transition:opacity .08s,color .08s}
+.say .lyr span.on{opacity:1;color:#E0306F}
+/* the fine after the yellow card */
+.bang-hit{position:absolute;left:50%;top:42%;z-index:40;pointer-events:none;white-space:nowrap;padding:14px 20px;background:var(--ink);color:#FF6B85;
+  font-family:var(--hud);font-size:clamp(.9rem,4vw,1.6rem);line-height:1.4;box-shadow:0 0 0 4px #FF4D6D,0 12px 0 0 rgba(4,1,12,.55)}

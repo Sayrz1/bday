@@ -1,0 +1,32 @@
+/* the blessing */
+#words .line.bl{font-weight:500;font-size:clamp(1.3rem,4.2vw,2.3rem);line-height:1.22;color:var(--text);text-shadow:0 3px 0 var(--ink)}
+#words .line.bl.first{font-weight:700;font-size:clamp(2.1rem,7vw,3.9rem);color:var(--gold);margin-bottom:8px;text-shadow:0 5px 0 var(--rose),0 10px 0 var(--ink)}
+#words .line.bl.ar{font-family:var(--ar);font-weight:800;color:var(--matcha);font-size:clamp(1.7rem,6vw,2.9rem);margin-top:12px}
+
+/* the letter: an RPG dialogue box */
+#note{top:calc(var(--top) + 4px);width:min(560px,calc(100% - 40px));padding:16px 18px 14px;text-align:left;display:flex;flex-direction:column;
+  max-height:calc(100svh - var(--top) - 24px);background:#FFFBF3;color:#2A1A3A;
+  --edge:var(--ink);box-shadow:-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink),0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),0 0 0 8px var(--pink),0 18px 0 8px rgba(4,1,12,.5)}
+@media (max-width:600px){#note{max-height:min(64svh,calc(100svh - var(--top) - 24px))}}
+#note .who{display:flex;align-items:center;gap:12px;padding-bottom:10px;margin-bottom:10px;border-bottom:4px dotted #EAD9EC}
+#note .portrait{flex:none;width:52px;height:52px;overflow:hidden;background:var(--pink-soft);box-shadow:0 0 0 3px var(--ink)}
+#note .portrait img{width:170%;margin:-8% 0 0 -35%;display:block}
+#note .who p{display:grid;gap:4px}
+#note .who b{font-family:var(--hud);font-weight:400;font-size:.62rem;color:#C2416C}
+#note .who span{font-size:1.05rem;color:#6B5782}
+#note .lines{position:relative;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;min-height:0;flex:1 1 auto;padding-right:6px;outline:none}
+#note .page{display:none}
+#note .page.on{display:block}
+#note .lines p{font-weight:500;font-size:clamp(1.18rem,4vw,1.42rem);line-height:1.38;margin:0 0 .7em;max-width:62ch}
+#note .lines p.big{color:#C2416C;font-weight:700;font-size:clamp(1.35rem,4.6vw,1.65rem)}
+#note .lines p.shout{font-weight:700;font-size:clamp(1.4rem,4.8vw,1.8rem);color:var(--ahli);line-height:1.1}
+#note .lines em{font-style:normal;font-weight:700;color:#C2416C}
+#note .more{align-self:flex-end;font-family:var(--hud);font-size:.6rem;color:#C2416C;animation:nudge .8s steps(2) infinite;visibility:hidden}
+#note .sign-row{display:flex;justify-content:flex-end;margin-top:4px}
+#note .sign{font-weight:700;font-size:clamp(1.2rem,4vw,1.5rem);color:#C2416C}
+#note .nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:4px dotted #EAD9EC}
+#note .nav .btn{font-size:.55rem;padding:10px 12px}
+#note .nav .btn:not(.primary){background:#EFE3F7;color:#2A1A3A}
+#note .nav .pg{font-family:var(--hud);font-size:.55rem;color:#6B5782}
+#note ::selection{background:var(--pink-soft)}
+@media (max-height:700px){#note .lines p{font-size:1.12rem;margin-bottom:.5em}}

@@ -1,0 +1,101 @@
+/* the gift and the food she dances with (both live inside #her's markup) */
+#herFood{position:absolute;left:54%;top:46%;width:40%;opacity:0;z-index:5;transform-origin:50% 100%}
+#herFood .food{display:none}
+#herFood[data-food="pudding"] .pudding,#herFood[data-food="tea"] .tea,#herFood[data-food="sweet"] .sweet{display:inline}
+#her.dancing .bob{animation:none}
+#gift{position:absolute;left:52%;top:54%;width:46%;opacity:0;z-index:4}
+#gift .lid{transform-origin:50% 100%}
+
+/* the reward menu: a pixel RPG shop window */
+.panel{position:absolute;left:0;right:0;margin-inline:auto;top:calc(var(--top) + 4px);z-index:25;visibility:hidden;
+  width:min(580px,calc(100% - 40px));max-height:calc(100svh - var(--top) - 24px - min(25vw,190px) * 1.3);overflow:auto;overscroll-behavior:contain;
+  padding:clamp(18px,4vw,28px);background:var(--panel);color:var(--text)}
+@media (min-width:1000px){.panel{max-height:calc(100svh - var(--top) - 24px)}}
+.menu-title{font-family:var(--hud);font-size:.55rem;color:var(--gold);letter-spacing:.12em;margin-bottom:10px}
+.panel h2{font-family:var(--pix);font-weight:700;font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.05;margin-bottom:6px;text-shadow:0 4px 0 var(--ink)}
+.panel .lede{font-size:clamp(1.15rem,4vw,1.4rem);color:var(--text-soft);margin-bottom:18px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{display:flex;align-items:center;gap:12px;min-height:64px;padding:14px;text-align:left;cursor:var(--cursor-hand);
+  font-family:var(--pix);font-weight:600;font-size:clamp(1.1rem,3.8vw,1.3rem);color:var(--text);background:var(--panel-2);border:0;
+  box-shadow:0 0 0 3px var(--ink),0 6px 0 3px var(--ink);transition:background .12s}   /* no transform transition: it fights GSAP's slide-in and can leave a button stuck 18px low */
+.opt:hover,.opt:focus-visible{background:var(--panel-3);transform:translateY(-2px);outline:none}
+.opt:focus-visible{box-shadow:0 0 0 3px var(--gold),0 6px 0 3px var(--ink)}
+.opt:active{transform:translateY(4px);box-shadow:0 0 0 3px var(--ink),0 2px 0 3px var(--ink)}
+.opt .key{flex:none;width:32px;height:32px;display:grid;place-items:center;font-family:var(--hud);font-size:.7rem;color:var(--ink);background:var(--gold)}
+.opt[data-pick="tea"] .key{background:var(--pink)}.opt[data-pick="sweet"] .key{background:var(--sky)}#noneBtn .key{background:var(--text-soft)}
+.opt em{font-style:normal;margin-left:auto}
+.opt{min-width:0}
+.opt[dir=rtl]{text-align:right;font-family:var(--ar);font-weight:800}
+/* future rewards: a locked shelf under the real menu */
+/* the menu is two boxes: the real rewards, then the locked shelf. #quiz is just the scrolling holder,
+   padded so the boxes' pixel edges (drawn as box-shadows) aren't clipped by its overflow */
+#quiz{background:none;padding:var(--px) var(--px) calc(var(--px) * 4);display:grid;gap:calc(var(--px) * 5 + 12px)}
+.quiz-box{padding:clamp(18px,4vw,28px)}
+.vault .menu-title{color:var(--text-soft);line-height:1.6}
+.opt.locked{background:repeating-linear-gradient(-45deg,var(--panel-2) 0 10px,var(--panel) 10px 20px);color:var(--text-soft)}
+.opt.locked .key{background:var(--panel-3);font-size:.95rem}
+.opt.locked em{filter:grayscale(.6);opacity:.75}
+#noneBtn.loose{position:fixed;z-index:56;margin:0;min-height:56px}
+.spots{display:grid;gap:12px;margin-bottom:16px}
+.spot{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:12px 14px;background:var(--panel-2);box-shadow:0 0 0 3px var(--ink)}
+.spot .n{grid-row:span 3;width:38px;height:38px;display:grid;place-items:center;font-family:var(--hud);font-size:.8rem;background:var(--matcha);color:var(--ink)}
+.spot.masoub .n{background:var(--gold)}
+.spot h3{font-size:1.2rem;font-weight:700;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.spot h3 [dir=rtl]{font-family:var(--ar);font-weight:700;color:var(--text-soft)}
+.spot p{font-size:1.02rem;color:var(--text-soft);line-height:1.35}
+.spot b{color:var(--text)}
+.spot a{color:var(--sky);font-weight:700}
+.fine{font-size:.95rem;color:var(--text-soft);margin-top:14px;line-height:1.35}
+.sereeh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sereeh-grid .opt{justify-content:center;font-size:clamp(1.25rem,4.4vw,1.55rem)}
+.sereeh-grid .opt.top{background:#3D5A2A}
+.sereeh-grid [data-s=any]{grid-column:1/-1}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.actions .btn{font-size:.55rem}
+/* the voucher: a prize ticket from the arcade counter */
+.ticket{position:relative;margin:10px 0 18px;padding:22px 20px;text-align:center;color:var(--ink);
+  background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(255,119,168,.12) 10px 20px),var(--gold);
+  box-shadow:0 0 0 4px var(--ink),0 10px 0 4px rgba(4,1,12,.5)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:20px;height:28px;background:var(--panel);translate:0 -50%;box-shadow:0 0 0 4px var(--ink)}
+.ticket::before{left:-14px}.ticket::after{right:-14px}
+.ticket .what{font-family:var(--pix);font-weight:700;font-size:clamp(1.9rem,7vw,2.7rem);line-height:1.05;margin:6px 0}
+.ticket .where{font-weight:600;font-size:1.05rem;color:#5A3A12}
+.ticket .terms{margin-top:12px;font-family:var(--hud);font-size:.45rem;line-height:1.7;color:#8E2C2B}
+.ticket .sig{font-size:1.5rem;font-weight:700;margin-top:8px}
+.redeem{text-align:center;font-size:1.1rem;line-height:1.3;margin-bottom:14px}
+
+/* 3AAAA */
+.roller{position:fixed;left:0;top:0;z-index:60;pointer-events:none}
+.roller img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 0 rgba(4,1,12,.5))}
+.scream{position:fixed;left:0;top:0;z-index:61;pointer-events:none;white-space:nowrap;max-width:calc(100vw - 16px);overflow:hidden;
+  padding:8px 12px;background:#fff;color:var(--rose);font-family:var(--hud);font-size:clamp(.75rem,3vw,1.1rem);box-shadow:0 0 0 4px var(--ink)}
+
+/* credits */
+#credits{position:fixed;inset:0;z-index:70;color:var(--text);overflow:hidden;visibility:hidden;
+  background:radial-gradient(ellipse 80% 50% at 50% 110%,rgba(0,131,87,.4),transparent 70%),linear-gradient(180deg,#0A0618,var(--night) 60%,#07150F)}
+#credits .roll{position:absolute;left:0;right:0;margin-inline:auto;top:100%;width:min(560px,calc(100% - 32px));text-align:center;display:grid;gap:28px;padding-bottom:40px}
+#credits h3{font-family:var(--hud);font-weight:400;font-size:clamp(1.2rem,5vw,2rem);color:var(--gold);line-height:1.3;text-shadow:0 5px 0 var(--rose)}
+#credits .role{font-family:var(--hud);font-size:.55rem;letter-spacing:.14em;line-height:1.7;text-transform:uppercase;color:var(--text-soft)}
+#credits .who{font-family:var(--pix);font-weight:600;font-size:clamp(1.4rem,4.8vw,1.9rem);line-height:1.2}
+#credits .who small{display:block;font-family:var(--term);font-size:.85em;color:var(--pink)}
+#credits .club img{width:56px;height:auto;margin:0 auto 8px;display:block}
+#credits .club .who small{color:#9FE3C4}
+#credits .club [dir=rtl]{font-family:var(--ar)}
+#credits .end{font-family:var(--pix);font-weight:700;font-size:clamp(1.9rem,7vw,2.9rem);color:var(--pink);text-shadow:0 4px 0 var(--ink)}
+#credits .close{position:fixed;top:max(14px,env(safe-area-inset-top));right:16px;z-index:2;font-size:.55rem}
+#credits .again{justify-self:center}
+.hiscore{padding:20px 16px;background:var(--panel);box-shadow:0 0 0 4px var(--gold)}
+.hiscore ol{list-style:none;display:grid;gap:12px;margin:16px 0 12px;font-family:var(--hud);font-size:clamp(.6rem,2.8vw,.85rem)}
+.hiscore li{display:grid;grid-template-columns:3.2em 1fr auto;gap:10px;align-items:center;text-align:left}
+.hiscore li i{font-style:normal;font-variant-numeric:tabular-nums}
+.hiscore li.new{color:var(--gold);animation:blink .5s steps(1) infinite}
+.hiscore b{font-weight:400}
+.newrec{font-family:var(--term);font-size:1.3rem;color:var(--pink)}
+
+@media (max-width:520px){
+  .panel{max-height:calc(100svh - var(--top) - 24px - 36vw)}
+  .opt{padding:10px;gap:8px;font-size:1.02rem;min-height:56px}
+  .opts{gap:10px}
+  .opt .key{width:28px;height:28px;font-size:.6rem}
+}
+@media (prefers-reduced-motion:reduce){.hiscore li.new{animation:none}}

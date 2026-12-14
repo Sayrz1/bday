@@ -1,0 +1,35 @@
+/* the signing: a holographic transfer card */
+#signing{top:calc(var(--top) + 10px);width:min(400px,calc(100% - 48px));overflow:hidden;text-align:center;color:#fff;
+  background:radial-gradient(ellipse 70% 45% at 50% 38%,rgba(25,209,138,.45),transparent 70%),linear-gradient(165deg,var(--ahli-navy) 0%,var(--ahli-dark) 55%,var(--ahli) 100%);
+  box-shadow:-4px 0 0 0 var(--gold),4px 0 0 0 var(--gold),0 -4px 0 0 var(--gold),0 4px 0 0 var(--gold),0 14px 0 0 rgba(4,1,12,.55)}
+#signing .holo{position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:color-dodge;opacity:.55;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,119,168,.55) 42%,rgba(127,227,255,.55) 50%,rgba(255,201,60,.5) 58%,transparent 70%) var(--hx,50%) var(--hy,50%)/250% 250%;
+  animation:holo 3.6s linear infinite}
+@keyframes holo{from{background-position:0% 0%}to{background-position:100% 100%}}
+#signing .sg-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(0,20,30,.35);text-align:left}
+#signing .sg-head img{width:30px;height:auto;flex:none}
+#signing .sg-club{flex:1;min-width:0;font-family:var(--hud);font-size:.55rem;line-height:1.5}
+#signing .sg-club small{display:block;font-family:var(--pix);font-size:.95rem;color:#9FE3C4}
+#signing .sg-official{flex:none;padding:6px 8px;background:var(--rose);font-family:var(--hud);font-size:.5rem;animation:blink .8s steps(1) infinite}
+#signing .sg-body{position:relative;padding:12px 16px 16px}
+#signing .sg-lede{font-size:clamp(1.15rem,4.2vw,1.4rem);line-height:1.15;color:#E9FFF4;min-height:2.3em}
+#shirt{position:relative;display:block;width:min(170px,42vw);margin:6px auto 0}
+#shirt svg{display:block;width:100%;height:auto;overflow:visible}
+#shirt .back{display:none}#shirt.flipped .front{display:none}#shirt.flipped .back{display:inline}
+#signing .sg-stamp{position:absolute;left:50%;top:44%;z-index:4;white-space:nowrap;pointer-events:none;opacity:0;
+  font-family:var(--hud);font-size:clamp(.8rem,3.6vw,1.05rem);color:var(--ink);padding:10px 12px;background:var(--gold);box-shadow:0 0 0 4px var(--ink)}
+#signing .sg-terms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+#signing .sg-terms div{padding:8px 4px;background:rgba(255,255,255,.1);opacity:0}
+#signing .sg-terms span{display:block;font-family:var(--hud);font-size:.45rem;color:#9FE3C4;text-transform:uppercase}
+#signing .sg-terms b{display:block;font-weight:700;font-size:clamp(1rem,4vw,1.2rem);line-height:1.15;margin-top:6px}
+#signing .sg-fine{margin-top:10px;padding:8px 10px;border:2px dashed rgba(255,255,255,.35);text-align:left;opacity:0}
+#signing .sg-fine span{display:block;font-family:var(--hud);font-size:.42rem;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+#signing .sg-fine p{font-size:clamp(.95rem,3.8vw,1.1rem);line-height:1.3;opacity:0;transform-origin:0 50%}
+#signing .sg-fine i{font-style:normal;color:#9FE3C4;margin-right:4px}
+#signing .sg-signs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;opacity:0}
+#signing .sg-sign{display:grid;justify-items:center;gap:2px}
+#signing .sg-sign svg{width:100%;max-width:130px;height:34px;overflow:visible;border-bottom:2px solid rgba(255,255,255,.4)}
+#signing .sg-sign path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#signing .sg-sign.him path{stroke:var(--gold)}
+#signing .sg-sign em{font-style:normal;font-size:1.05rem;line-height:1.1;color:#fff}
+#signing .sg-sign span{font-family:var(--hud);font-size:.42rem;color:#9FE3C4;text-transform:uppercase}

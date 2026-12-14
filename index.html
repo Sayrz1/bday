@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#130B29">
+<title>Birthday Girl OS v23.0</title>
+<meta name="claude:search" content="A birthday surprise built as a pixel-art arcade game. The player taps through levels with two cartoon characters, cake, darts, a football scene and a two-page letter, then picks a British dessert voucher. Retro night-sky arcade look with chunky pixel type.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><path fill='%23FF77A8' d='M1 1h2v1h2V1h2v3H6v1H5v1H3V5H2V4H1z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&family=VT323&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/arcade.css">
+<link rel="stylesheet" href="scenes/opening.css">
+<link rel="stylesheet" href="scenes/points.css">
+<link rel="stylesheet" href="scenes/ahli.css">
+<link rel="stylesheet" href="scenes/signing.css">
+<link rel="stylesheet" href="scenes/autograph.css">
+<link rel="stylesheet" href="scenes/paparazzi.css">
+<link rel="stylesheet" href="scenes/cake.css">
+<link rel="stylesheet" href="scenes/letter.css">
+<link rel="stylesheet" href="scenes/prize.css">
+</head>
+<body>
+
+<!-- pixel-art filters: every .px-s / .px-m / .px-l sprite renders through one of these -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="px-s" x="0" y="0" width="100%" height="100%"><feFlood x="1" y="1" width="1" height="1"/><feComposite width="3" height="3"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="1"/></filter>
+  <filter id="px-m" x="0" y="0" width="100%" height="100%"><feFlood x="2" y="2" width="1" height="1"/><feComposite width="4" height="4"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="2"/></filter>
+  <filter id="px-l" x="0" y="0" width="100%" height="100%"><feFlood x="3" y="3" width="1" height="1"/><feComposite width="6" height="6"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="3"/></filter>
+</svg>
+
+<div id="sky" aria-hidden="true"><div class="stars"></div><div class="stars far"></div><div class="skyline"></div></div>
+
+<button id="mute" type="button" aria-pressed="false" aria-label="Toggle sound">
+  <svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 3h2V2h1V1h1v6H3V6H2V5H0z"/><path d="M5 2h1v1H5zM6 3h1v2H6zM5 5h1v1H5z"/></svg><span>ON</span>
+</button>
+
+<!-- ============ BOOT + TITLE ============ -->
+<section id="boot" aria-label="Title screen">
+  <pre id="bios" aria-hidden="true"></pre>
+  <div id="title" hidden>
+    <p class="hello">Hello Cutieee</p>
+    <h1 class="logo" aria-label="Birthday Girl"><span>BIRTHDAY</span><span>GIRL</span></h1>
+    <p class="hb">happy birthday ♡</p>
+    <p class="greet">good morning, my sweet strawberry 🍓</p>
+    <button id="cat" type="button" class="mascot" aria-label="Pet the cat"><img src="assets/cat.webp" alt="A fluffy cat with pink bows"></button>
+    <button id="coin" type="button" class="btn coin-btn"><i class="coin" aria-hidden="true"></i><span>INSERT COIN</span></button>
+    <p class="credit" id="credit">CREDIT 00</p>
+    <footer class="legal">MADE WITH SO MUCH LOVE · FOR MY SISTER · 2026</footer>
+  </div>
+  <div class="card pxbox" id="resume" hidden>
+    <h2>CONTINUE?</h2>
+    <p class="count" id="resumeCount" aria-hidden="true">9</p>
+    <p class="lede" id="resumeWhere"></p>
+    <div class="actions">
+      <button class="btn primary" type="button" id="resumeGo">CONTINUE ▶</button>
+      <button class="btn" type="button" id="resumeOver">NEW GAME</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HUD ============ -->
+<header id="hud" hidden>
+  <button id="rewind" type="button" aria-label="Rewatch the previous level">
+    <svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 1h1v6H5V6H4V5H3V3h1V2h1z"/></svg>
+  </button>
+  <div class="lv"><b id="lvNum">LV 01</b><span id="lvMap" aria-hidden="true"></span></div>
+  <div id="hearts" role="img"></div>
+  <div class="score"><small>SCORE</small><b id="score">0000000</b></div>
+</header>
+
+<!-- ============ STAGE ============ -->
+<main id="stage" aria-live="polite">
+  <div id="glow"></div>
+  <div id="dim"></div>
+  <div id="words"></div>
+  <div id="chips"></div>
+  <div id="sub"></div>
+
+  <!-- her -->
+  <div class="char" id="her">
+    <div class="act">
+      <div class="say" id="herSay"></div>
+      <div class="bob">
+        <img class="body" src="assets/her.webp" alt="Her, the boss, in her polka-dot shirt">
+        <svg class="hat" viewBox="0 0 60 84" aria-hidden="true">
+          <path d="M30 10 L55 78 Q30 86 5 78 Z" fill="#F4A9A3" stroke="#2E1F1B" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M19 42 L41 42 M13 60 L47 60" stroke="#fff" stroke-width="6"/>
+          <circle cx="30" cy="9" r="8" fill="#E8B746" stroke="#2E1F1B" stroke-width="3"/>
+        </svg>
+        <svg id="herFood" viewBox="0 0 120 150" aria-hidden="true">
+          <g class="food pudding">
+            <!-- sticky toffee pudding: a sponge dome under toffee sauce, cream and a cherry, in a pool of custard -->
+            <path d="M44 30 Q40 20 46 12 M62 26 Q58 16 64 8 M80 30 Q76 20 82 12" stroke="#CFC6BD" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <ellipse cx="60" cy="128" rx="56" ry="15" fill="#F6F1E4" stroke="#2E1F1B" stroke-width="4.5"/>
+            <ellipse cx="60" cy="125" rx="44" ry="9" fill="#F7D98B"/>
+            <path d="M20 122 Q18 66 60 60 Q102 66 100 122 Q60 132 20 122 Z" fill="#7A4220" stroke="#2E1F1B" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M22 86 Q28 62 60 60 Q92 62 98 86 Q95 100 90 88 Q86 104 79 90 Q73 108 66 92 Q60 104 54 92 Q47 108 41 90 Q35 102 30 88 Q26 100 22 86 Z" fill="#C46A1E" stroke="#2E1F1B" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M34 74 Q46 66 58 68" stroke="#F2B35E" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>
+            <path d="M42 60 Q46 48 60 50 Q74 48 78 60 Q60 66 42 60 Z" fill="#FFF8EC" stroke="#2E1F1B" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M60 50 Q62 40 70 36" stroke="#3E7A2E" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="60" cy="47" r="7" fill="#E2463C" stroke="#2E1F1B" stroke-width="3"/><circle cx="58" cy="45" r="2" fill="#fff" opacity=".8"/>
+          </g>
+          <g class="food tea">
+            <!-- afternoon tea: a cup of builder's tea on a saucer, and a scone with jam then clotted cream -->
+            <path d="M42 24 Q38 14 44 6 M58 22 Q54 12 60 4" stroke="#CFC6BD" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <ellipse cx="52" cy="92" rx="46" ry="10" fill="#FFFFFF" stroke="#2E1F1B" stroke-width="4"/>
+            <path d="M84 44 Q104 42 102 58 Q100 72 80 72" fill="none" stroke="#2E1F1B" stroke-width="9" stroke-linecap="round"/>
+            <path d="M84 44 Q104 42 102 58 Q100 72 80 72" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+            <path d="M18 34 L86 34 Q84 84 52 88 Q20 84 18 34 Z" fill="#FFFFFF" stroke="#2E1F1B" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M20 52 L84 52" stroke="#F4A9A3" stroke-width="6"/>
+            <path d="M38 64 c-4 -4 -2 -9 2 -8 c2 0 3 2 3 3 c0 -1 1 -3 3 -3 c4 -1 6 4 2 8 l-5 4 z M58 64 c-4 -4 -2 -9 2 -8 c2 0 3 2 3 3 c0 -1 1 -3 3 -3 c4 -1 6 4 2 8 l-5 4 z" fill="#F07FA0"/>
+            <ellipse cx="52" cy="36" rx="32" ry="5" fill="#B86B2E" stroke="#2E1F1B" stroke-width="3"/>
+            <rect x="58" y="124" width="56" height="18" rx="6" fill="#D99A4A" stroke="#2E1F1B" stroke-width="4"/>
+            <path d="M60 126 Q66 110 86 109 Q108 110 112 126 Z" fill="#E8B76A" stroke="#2E1F1B" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M62 122 Q86 112 110 122 Q86 128 62 122 Z" fill="#C8243A" stroke="#2E1F1B" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M66 118 Q72 104 86 108 Q100 104 106 118 Q86 124 66 118 Z" fill="#FFF8EC" stroke="#2E1F1B" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+          <g class="food sweet">
+            <!-- eton mess in a sundae glass: cream, crushed meringue, strawberries and a pink swirl -->
+            <path d="M24 46 L96 46 L86 140 L34 140 Z" fill="#F3F7FA" stroke="#2E1F1B" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M27 74 L93 74 L90 104 L30 104 Z" fill="#F7C6CF"/>
+            <path d="M30 104 L90 104 L86 140 L34 140 Z" fill="#FFFFFF"/>
+            <path d="M28 74 Q44 82 60 74 T92 74 M30 104 Q46 96 60 104 T90 104" stroke="#E57A93" stroke-width="3" fill="none"/>
+            <circle cx="44" cy="90" r="6" fill="#E2463C" stroke="#2E1F1B" stroke-width="2.5"/><circle cx="72" cy="94" r="6" fill="#E2463C" stroke="#2E1F1B" stroke-width="2.5"/><circle cx="58" cy="122" r="6" fill="#E2463C" stroke="#2E1F1B" stroke-width="2.5"/>
+            <path d="M24 46 L96 46 L86 140 L34 140 Z" fill="none" stroke="#2E1F1B" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M36 54 L42 130" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+            <path d="M16 50 Q16 30 36 34 Q44 16 62 26 Q78 14 88 32 Q106 30 104 50 Z" fill="#FFFFFF" stroke="#2E1F1B" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M30 44 Q40 38 50 44 M66 40 Q76 34 86 42" stroke="#E9DCCB" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M58 24 Q60 8 74 10 Q86 14 80 28 Q72 38 62 34 Q56 30 58 24 Z" fill="#E2463C" stroke="#2E1F1B" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M64 12 L60 4 M68 12 L72 4 M66 12 L66 2" stroke="#3E7A2E" stroke-width="3" stroke-linecap="round"/>
+            <g fill="#FFE9A8"><circle cx="66" cy="20" r="1.3"/><circle cx="72" cy="24" r="1.3"/><circle cx="66" cy="28" r="1.3"/></g>
+          </g>
+        </svg>
+        <svg id="herCake" viewBox="0 0 160 130" aria-hidden="true">
+          <ellipse cx="80" cy="120" rx="74" ry="9" fill="#EFE3D0" stroke="#2E1F1B" stroke-width="3.5"/>
+          <rect x="6" y="66" width="128" height="50" rx="12" fill="#F4A9A3" stroke="#2E1F1B" stroke-width="4"/>
+          <rect x="28" y="30" width="96" height="40" rx="10" fill="#FFF6DE" stroke="#2E1F1B" stroke-width="4"/>
+          <path d="M30 38 q8 12 16 0 q8 16 16 0 q8 12 16 0 q8 16 16 0 q8 12 16 0 q6 8 12 0" fill="#9BBF5E" stroke="#6F8F3A" stroke-width="3"/>
+          <text x="76" y="28" text-anchor="middle" font-family="Fraunces, serif" font-weight="800" font-size="30" fill="#8FD3E8" stroke="#2E1F1B" stroke-width="2.5" paint-order="stroke">23</text>
+        </svg>
+        <svg id="gift" viewBox="0 0 100 100" role="button" aria-label="Open the gift" tabindex="-1" data-own-tap>
+          <g class="base">
+            <rect x="12" y="44" width="76" height="50" rx="6" fill="#F07FA0" stroke="#2E1F1B" stroke-width="4"/>
+            <rect x="44" y="44" width="12" height="50" fill="#E8B746" stroke="#2E1F1B" stroke-width="3"/>
+          </g>
+          <g class="lid">
+            <path d="M50 30 C36 10 22 22 34 30 M50 30 C64 10 78 22 66 30" fill="none" stroke="#2E1F1B" stroke-width="4" stroke-linecap="round"/>
+            <rect x="6" y="30" width="88" height="16" rx="5" fill="#F4A9A3" stroke="#2E1F1B" stroke-width="4"/>
+            <rect x="44" y="30" width="12" height="16" fill="#E8B746" stroke="#2E1F1B" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- the birthday girl (ids kept as "him" so every scene still finds her) -->
+  <div class="char" id="him">
+    <div class="act">
+      <div class="say" id="himSay"></div>
+      <div class="bob">
+        <img class="body" src="assets/him-body.webp" alt="The birthday girl in her grey hoodie and pink bows">
+        <div class="arm">
+          <img src="assets/him-arm.webp" alt="">
+          <svg class="promo-cookie" viewBox="0 0 80 80" aria-label="A cookie">
+            <mask id="cookieBites" maskUnits="userSpaceOnUse" x="0" y="0" width="80" height="80"><rect width="80" height="80" fill="#fff"/><g class="bites" fill="#000"></g></mask>
+            <g mask="url(#cookieBites)">
+              <circle cx="40" cy="40" r="34" fill="#E3A857" stroke="#2E1F1B" stroke-width="4"/>
+              <circle cx="40" cy="40" r="26" fill="none" stroke="#C98D35" stroke-width="3" stroke-dasharray="4 7" opacity=".7"/>
+              <g fill="#4A2C20"><circle cx="28" cy="27" r="5"/><circle cx="50" cy="24" r="4"/><circle cx="54" cy="45" r="5"/><circle cx="33" cy="50" r="4.5"/><circle cx="43" cy="37" r="3.5"/><circle cx="22" cy="42" r="3"/></g>
+            </g>
+          </svg>
+        </div>
+        <svg class="crown" viewBox="0 0 100 62" aria-hidden="true">
+          <path d="M10 54 L5 16 L30 34 L50 6 L70 34 L95 16 L90 54 Z" fill="#E8B746" stroke="#2E1F1B" stroke-width="4.5" stroke-linejoin="round"/>
+          <circle cx="50" cy="42" r="6" fill="#B5403E" stroke="#2E1F1B" stroke-width="2.5"/>
+          <circle cx="27" cy="45" r="4" fill="#8FD3E8" stroke="#2E1F1B" stroke-width="2"/>
+          <circle cx="73" cy="45" r="4" fill="#8FD3E8" stroke="#2E1F1B" stroke-width="2"/>
+        </svg>
+        <svg class="badge-pin" viewBox="0 0 100 120" aria-label="Best sister forever badge">
+          <path d="M30 70 L18 116 L36 104 L46 118 L50 76Z M70 70 L82 116 L64 104 L54 118 L50 76Z" fill="#B5403E" stroke="#2E1F1B" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="50" cy="48" r="42" fill="#E8B746" stroke="#2E1F1B" stroke-width="4"/>
+          <circle cx="50" cy="48" r="32" fill="#FFF6DE" stroke="#2E1F1B" stroke-width="3"/>
+          <text x="50" y="40" text-anchor="middle" font-family="Tajawal, sans-serif" font-weight="800" font-size="11" fill="#2E1F1B">BEST</text>
+          <text x="50" y="52" text-anchor="middle" font-family="Tajawal, sans-serif" font-weight="800" font-size="10" fill="#2E1F1B">SISTER</text>
+          <text x="50" y="65" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-weight="800" font-size="13" fill="#B5403E">forever</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="hint" role="button" aria-label="Continue"><i class="abtn" aria-hidden="true">A</i><span></span></div>
+<div id="toast" role="status"></div>
+<div id="fx" aria-hidden="true"></div>
+<div id="flash" aria-hidden="true"></div>
+<div id="crt" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/cast.js"></script>
+<script src="js/screen.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/game.js"></script>
+<script src="scenes/opening.js"></script>
+<script src="scenes/points.js"></script>
+<script src="scenes/ahli.js"></script>
+<script src="scenes/signing.js"></script>
+<script src="scenes/autograph.js"></script>
+<script src="scenes/paparazzi.js"></script>
+<script src="scenes/cake.js"></script>
+<script src="scenes/letter.js"></script>
+<script src="scenes/prize.js"></script>
+<script src="js/story.js"></script>
+<script src="js/boot.js"></script>
+<script src="js/secrets.js"></script>
+</body>
+</html>
